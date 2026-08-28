@@ -58,6 +58,10 @@ export function getUserProfile () {
         if (!code) {
           throw new Error('Username is null')
         }
+        const isSafeStringLiteral = /^('([^'\\]|\\.)*'|"([^"\\]|\\.)*")$/.test(code)
+        if (!isSafeStringLiteral) {
+          throw new Error('Unsafe expression in username template')
+        }
         username = eval(code) // eslint-disable-line no-eval
       } catch (err) {
         username = '\\' + username
